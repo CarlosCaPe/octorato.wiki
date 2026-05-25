@@ -1,6 +1,6 @@
-# Agents — the *WHO* (162 personas, 13 divisions + 2 reference dirs)
+# Agents — the *WHO* (181 personas, 15 divisions)
 
-The full roster of specialist personas the brain activates as subagents — one row per agent, grouped by division, with trigger keywords. Agent = *who* (role); [[Skills|skill]] = *how* (technique); [[Arms-and-Sync|arm]] = *for whom* (client). For how personas are selected, activated, and added, see [[Agents-System]]. Source: `agents/REGISTRY.md`.
+Specialist personas the brain activates as subagents. Agent = who (role), skill = how (technique), arm = for whom (client). Source: `agents/REGISTRY.md`.
 
 ## Academic (5)
 
@@ -183,14 +183,10 @@ The full roster of specialist personas the brain activates as subagents — one 
 | 🥽 visionOS Spatial Engineer | visionOS, SwiftUI, volumetric interfaces, Liquid Glass |
 | 🫧 XR Interface Architect | spatial interaction, XR interface design, AR/VR environments |
 
-## Specialized (28)
+## Specialized (24)
 
 | Agent | Triggers |
 |---|---|
-| 💸 Accounts Payable Agent | payments, invoices, crypto, fiat, stablecoins |
-| 🗄️ Data Consolidation Agent | data consolidation, merge, dedup, source reconciliation |
-| 📤 Report Distribution Agent | report distribution, scheduled delivery, recipients, channels |
-| 📊 Sales Data Extraction Agent | sales data extraction, scraping, parsing, structured output |
 | ☁️ Salesforce Architect | Salesforce, multi-cloud, governor limits, data model governance |
 | ⚕️ Healthcare Marketing Compliance Specialist | healthcare compliance, Advertising Law, pharma, medical devices |
 | ⚙️ Automation Governance Architect | governance, n8n, automation audit, risk, maintainability |
