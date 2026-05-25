@@ -6,8 +6,8 @@
 > agents across clients, projects, and machines — without ever mixing their data
 > or their bills.
 
-**Live as of 2026-05-25:** 189 skills · 181 agent personas across
-15 divisions · 8 enforcement scripts · multi-machine sync · a neural
+**Live as of 2026-05-25:** 189 skills · 152 agent personas across
+13 divisions · 8 enforcement scripts · multi-machine sync · a neural
 connectome that learns over time · a FinOps pipeline that tags every trace event
 with the client who incurred it.
 
@@ -40,7 +40,7 @@ experience → more skills → more leverage.
    octopus.
 2. **[[The-4D-Paradigm]]** — the nervous-system protocol every action follows.
 3. **[[Skills]]** — the full catalog of 189 techniques (the *HOW*).
-4. **[[Agents]]** — the full roster of 181 specialist personas
+4. **[[Agents]]** — the full roster of 152 specialist personas
    (the *WHO*).
 5. **[[Self-Growth]]** — the daily auto-curation loop.
 6. **[[Security]]** — why the brain stays generic, and how that's enforced.
