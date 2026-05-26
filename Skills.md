@@ -1,4 +1,4 @@
-# Skills — the *HOW* (189 total)
+# Skills — the *HOW* (190 total)
 
 Every technique the brain can apply. Grouped by declared `type`. Each skill lives at `skills/<slug>/SKILL.md` in the repo.
 
@@ -201,9 +201,10 @@ Every technique the brain can apply. Grouped by declared `type`. Each skill live
 
 - **[`4d-paradigm-protocol`](https://github.com/CarlosCaPe/octorato/blob/master/skills/4d-paradigm-protocol/SKILL.md)** — Full operational protocol for the Octopus 4D Paradigm — Describe / Delegate / Diligent / Disclose. Contains the 2D Delegate 3-question gate detail, the 4D Gate Change Manifest format, the 3D Diligent validation matrix, the Impact Radius scan command, the 4D-applied-to flow tab…
 
-## reference (1)
+## reference (2)
 
 - **[`claude-plugins-official`](https://github.com/CarlosCaPe/octorato/blob/master/skills/claude-plugins-official/SKILL.md)** — Official, Anthropic-managed directory of high quality Claude Code Plugins.
+- **[`openstock`](https://github.com/CarlosCaPe/octorato/blob/master/skills/openstock/SKILL.md)** — OpenStock is an open-source alternative to expensive market platforms. Track real-time prices, set personalized alerts, and explore detailed company insights — built openly, for ev
 
 ## skill (3)
 
