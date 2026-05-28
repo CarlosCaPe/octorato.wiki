@@ -6,10 +6,13 @@
 > agents across clients, projects, and machines — without ever mixing their data
 > or their bills.
 
-**Live as of 2026-05-27:** 190 skills · 152 agent personas across
+**Live as of 2026-05-28:** 190+ skills · 152 agent personas across
 13 divisions · 8 enforcement scripts · multi-machine sync · a neural
 connectome that learns over time · a FinOps pipeline that tags every trace event
-with the client who incurred it.
+with the client who incurred it · a daily peer-watch loop (`repo-watch`)
+that surfaces what the small set of peer brains shipped overnight.
+
+**Help & changes:** [Changelog](https://github.com/CarlosCaPe/octorato/blob/master/CHANGELOG.md) · [Support](https://github.com/CarlosCaPe/octorato/blob/master/SUPPORT.md) · [Security](https://github.com/CarlosCaPe/octorato/blob/master/SECURITY.md) · [Contributing](https://github.com/CarlosCaPe/octorato/blob/master/CONTRIBUTING.md)
 
 Repo: https://github.com/CarlosCaPe/octorato
 
