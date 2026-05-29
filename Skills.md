@@ -1,4 +1,4 @@
-# Skills — the *HOW* (190 total)
+# Skills — the *HOW* (196 total)
 
 Every technique the brain can apply. Grouped by declared `type`. Each skill lives at `skills/<slug>/SKILL.md` in the repo.
 
@@ -6,11 +6,14 @@ Every technique the brain can apply. Grouped by declared `type`. Each skill live
 
 - **[`execution-bias`](https://github.com/CarlosCaPe/octorato/blob/master/skills/execution-bias/SKILL.md)** — Don't defer to 'later / follow-up / next session' what can be done now. If no real blocker and auto-mode is on, execute without asking. The 'green light' is auto-mode itself.
 
-## brain-routine (1)
+## brain-routine (4)
 
 - **[`github-trending-curation`](https://github.com/CarlosCaPe/octorato/blob/master/skills/github-trending-curation/SKILL.md)** — Daily brain discovery loop. Pulls top trending from GitHub + HN + Product Hunt, runs heuristic + LLM filter against existing brain skills, surfaces only candidates that beat what we have. Output lands in `~/.claude/knowledge/github-trending/<date>.md` and a daily Notion page. …
+- **[`repo-deep-learn`](https://github.com/CarlosCaPe/octorato/blob/master/skills/repo-deep-learn/SKILL.md)** — Manual deep-analysis of a single GitHub repository (URL or local path). Clones if needed, inventories the codebase, extracts the concepts/patterns that could land as a new brain skill or improve an existing one, writes a structured report to ~/.claude/knowledge/repo-deep-learn…
+- **[`repo-watch`](https://github.com/CarlosCaPe/octorato/blob/master/skills/repo-watch/SKILL.md)** — Daily monitor for a small watchlist of high-value GitHub repos (competitors, peers, upstream Claude Code ecosystem). Reads `skills/repo-watch/watchlist.yaml`, fetches HEAD SHA per repo, diffs against the previous snapshot, classifies the delta as HIGH/LOW/EMPTY/BASELINE signal…
+- **[`session-learn-extractor`](https://github.com/CarlosCaPe/octorato/blob/master/skills/session-learn-extractor/SKILL.md)** — When the operator just finished solving a non-trivial problem (multi-step debug, novel workaround, surprising gotcha, hard-won technique) — scan the current session, extract the reusable pattern, and write a draft skill at ~/.claude/skills/learned/<kebab-slug>/SKILL.md for rev…
 
-## general (180)
+## general (181)
 
 - **[`4d-spec`](https://github.com/CarlosCaPe/octorato/blob/master/skills/4d-spec/SKILL.md)** — >
 - **[`ado-pr-merge-via-api`](https://github.com/CarlosCaPe/octorato/blob/master/skills/ado-pr-merge-via-api/SKILL.md)** — Diagnose and complete Azure DevOps Pull Request merges via REST API when the UI is unavailable or when scripting bulk merges. Handles the three most common failure modes — unresolved comment threads, reviewer vote at "waiting for author", and stale branch-policy CI gate — with…
@@ -122,6 +125,7 @@ Every technique the brain can apply. Grouped by declared `type`. Each skill live
 - **[`production-bug-fix-stored-functions`](https://github.com/CarlosCaPe/octorato/blob/master/skills/production-bug-fix-stored-functions/SKILL.md)** — Production Bug Fix in Stored Functions
 - **[`progressive-code-exploration`](https://github.com/CarlosCaPe/octorato/blob/master/skills/progressive-code-exploration/SKILL.md)** — Token-optimized code exploration using index-first, fetch-on-demand principle. Reduces token consumption 4-8x vs reading full files. Use when exploring large codebases, navigating files over 100 lines, or when token budget matters.
 - **[`project-timeline-report`](https://github.com/CarlosCaPe/octorato/blob/master/skills/project-timeline-report/SKILL.md)** — Generate a "Journey Into [Project]" narrative report analyzing a project's entire development history from git log, CHANGELOG, and release notes. Use when user asks for a timeline report, project history analysis, development journey, full project report, or "what's the story …
+- **[`prompt-master`](https://github.com/CarlosCaPe/octorato/blob/master/skills/prompt-master/SKILL.md)** — Generates optimized prompts for AI tools. Activates only when the user explicitly asks to write, fix, improve, or adapt a prompt for a specific AI tool (LLM, Cursor, Midjourney, image AI, video AI, coding agents, etc.). Does not activate for general conversation, coding tasks,…
 - **[`qa-deployment-prompts`](https://github.com/CarlosCaPe/octorato/blob/master/skills/qa-deployment-prompts/SKILL.md)** — QA Deployment Prompts
 - **[`querymaster`](https://github.com/CarlosCaPe/octorato/blob/master/skills/querymaster/SKILL.md)** — 
 - **[`querymaster-adx`](https://github.com/CarlosCaPe/octorato/blob/master/skills/querymaster-adx/SKILL.md)** — 
@@ -201,10 +205,18 @@ Every technique the brain can apply. Grouped by declared `type`. Each skill live
 
 - **[`4d-paradigm-protocol`](https://github.com/CarlosCaPe/octorato/blob/master/skills/4d-paradigm-protocol/SKILL.md)** — Full operational protocol for the Octopus 4D Paradigm — Describe / Delegate / Diligent / Disclose. Contains the 2D Delegate 3-question gate detail, the 4D Gate Change Manifest format, the 3D Diligent validation matrix, the Impact Radius scan command, the 4D-applied-to flow tab…
 
+## pattern-reference (1)
+
+- **[`harmonization-over-accretion`](https://github.com/CarlosCaPe/octorato/blob/master/skills/harmonization-over-accretion/SKILL.md)** — Reusable rebuttal pattern for "let's import all N items from competitor X" temptations. Explains why connectome-graph brains lose precision (not gain capability) from bulk imports. Use anytime an agent or operator considers mass-adopting skills, agents, commands, or hooks from…
+
 ## reference (2)
 
 - **[`claude-plugins-official`](https://github.com/CarlosCaPe/octorato/blob/master/skills/claude-plugins-official/SKILL.md)** — Official, Anthropic-managed directory of high quality Claude Code Plugins.
 - **[`openstock`](https://github.com/CarlosCaPe/octorato/blob/master/skills/openstock/SKILL.md)** — OpenStock is an open-source alternative to expensive market platforms. Track real-time prices, set personalized alerts, and explore detailed company insights — built openly, for ev
+
+## runtime-pattern (1)
+
+- **[`hook-profile-gating`](https://github.com/CarlosCaPe/octorato/blob/master/skills/hook-profile-gating/SKILL.md)** — Runtime gate hooks via OCTO_HOOK_PROFILE (minimal|standard|strict) and OCTO_DISABLED_HOOKS (comma-separated ids) — disable noisy hooks without editing hook files. Use when onboarding a new arm, debugging a runaway hook, or running a low-context session where the full hook stac…
 
 ## skill (3)
 
