@@ -1,4 +1,4 @@
-# Skills — the *HOW* (196 total)
+# Skills — the *HOW* (197 total)
 
 Every technique the brain can apply. Grouped by declared `type`. Each skill lives at `skills/<slug>/SKILL.md` in the repo.
 
@@ -205,9 +205,10 @@ Every technique the brain can apply. Grouped by declared `type`. Each skill live
 
 - **[`4d-paradigm-protocol`](https://github.com/CarlosCaPe/octorato/blob/master/skills/4d-paradigm-protocol/SKILL.md)** — Full operational protocol for the Octopus 4D Paradigm — Describe / Delegate / Diligent / Disclose. Contains the 2D Delegate 3-question gate detail, the 4D Gate Change Manifest format, the 3D Diligent validation matrix, the Impact Radius scan command, the 4D-applied-to flow tab…
 
-## pattern-reference (1)
+## pattern-reference (2)
 
 - **[`harmonization-over-accretion`](https://github.com/CarlosCaPe/octorato/blob/master/skills/harmonization-over-accretion/SKILL.md)** — Reusable rebuttal pattern for "let's import all N items from competitor X" temptations. Explains why connectome-graph brains lose precision (not gain capability) from bulk imports. Use anytime an agent or operator considers mass-adopting skills, agents, commands, or hooks from…
+- **[`octorato-harmony`](https://github.com/CarlosCaPe/octorato/blob/master/skills/octorato-harmony/SKILL.md)** — The cell coordinates without being told. When a shared value/fact is 10 in one place and 12 in another, converge both to one canonical value (→ 11) referenced everywhere, never forked. Every git file is a cell reading the same genome (the canon); coherence is morphogenesis — e…
 
 ## reference (2)
 
