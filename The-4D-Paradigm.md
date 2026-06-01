@@ -353,6 +353,8 @@ The paradigm is not aspirational; three scripts enforce it at the boundaries.
 | `~/.claude/scripts/query_connectome.py query "<task>"` | 2D · Q1 (ventosas) | START of every task |
 | `~/.claude/scripts/delegate-check "<task>"` | 2D · Q3 (rule match) | START of every task |
 | `~/.claude/scripts/gate-check` | 4D Gate | BEFORE any file write — flags: `--validate-session`, `--checklist`, `--audit-log` |
+| `~/.claude/scripts/impact-radius.py "<concept>"` | 4D Disclose · cerebellum | On any concept change — lists every repo file referencing it (reconcile vs `Touched`) |
+| `~/.claude/scripts/impact-radius-hook.py` | PostToolUse `Write\|Edit` | Involuntary — surfaces a concept's other references the moment a `SKILL.md` is edited |
 
 Q2 (API-first) has no script — it is a mental check you make before scraping. The 3D Diligent validation is method-specific (build, lint, render, query), so it is driven by the matrix in §5 rather than a single binary.
 
@@ -369,6 +371,50 @@ Q2 (API-first) has no script — it is a mental check you make before scraping. 
 | Say "done" | 3D Diligent | Validate by task type, report PASS/FAIL + evidence |
 | Finish | 4D Disclose | State side effects + the full impact radius |
 | Implement a feature | 4D+S | Classify complexity; pull in `plan.md` / full SDD as the score dictates |
+
+---
+
+## 10. The reflective layer (v3.0 "Proprioception")
+
+The four phases above are **one contraction** — begin → end. Run once, 4D is a function call. A living brain runs it in a **loop**, and senses itself each beat. v3.0 added the organs that make the paradigm *reflexive* rather than blind.
+
+### 10.1 — The WHILE
+
+```
+while (open work / remnants / Touched ≠ intent):
+    4D()
+    read the Provenance footer   # the loop CONDITION and the trigger of the next beat
+# exit only when the footer's self-read reconciles — never on "looks done"
+```
+
+The `connectome-heartbeat` hook is this pulse (it beats every prompt). Don't exit a task green; exit when nothing is open.
+
+### 10.2 — The Provenance footer (proprioception)
+
+Every response closes with a one-line footer: **Basis · Engine · Touched · Verified** — the brain sensing its own action. `Touched` lists files written this turn (`+`/`~`/`-`); `Engine` names the main-loop model plus any sub-agent on a different engine (making model-routing visible). Reading it is both the loop condition and what fires the next beat's hooks. Injector: `scripts/4d-reminder.py`; Stop-hook check: `scripts/source-attribution-check.py`.
+
+### 10.3 — The cerebellum (precision without tremor)
+
+Feedback alone is tremor — you correct *after* the miss (undershoot = a skipped reference; overshoot = an unintended edit). Precision needs three properties together:
+
+1. **Feedforward** — the Change Manifest (§3) enumerates the EXACT target file-set *before* acting.
+2. **Binary feedback** — the Provenance `Touched` is reconciled as set-equality against the Manifest + the Impact Radius scan.
+3. **Involuntary firing** — `scripts/impact-radius-hook.py` (PostToolUse `Write|Edit`) surfaces a concept's other references the moment a `SKILL.md` is edited, so the scan can't be skipped.
+
+This closes the #1 recurrent failure: codify a concept in one file, leave its references stale ("pixelation") — and its twin, touching or creating more than needed.
+
+### 10.4 — Impact Radius now reaches OFF-repo surfaces
+
+The repo grep (§7) is necessary but **not sufficient** — a concept also lives on surfaces no local grep can see. When a concept changes, reconcile against **all** of them:
+
+| Surface | Tool / action |
+|---|---|
+| Brain repo files | `python3 ~/.claude/scripts/impact-radius.py "<concept>"` |
+| **This wiki** | separate `octorato.wiki` repo — must be edited + pushed on its own |
+| **Arm-rendered pages** (e.g. `dataqbs.com/octorato`) | the arm repo (`OctoratoContent.svelte`) + its RAG knowledge file |
+| External posts (dev.to, etc.) | point-in-time — consciously skip or annotate, don't silently leave stale |
+
+Forgetting the wiki when the repo doc changed is the exact failure this section exists to prevent.
 
 ---
 
