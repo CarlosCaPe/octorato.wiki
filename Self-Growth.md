@@ -182,17 +182,6 @@ The brain also learns from itself. Two internal streams feed the same skills tre
 
 External keeps the brain *current*; internal keeps it *coherent with its own lived experience*. Both flow through the connectome so neither produces fragmentation. (Note: internal arm-derived patterns are **anonymized to generic skills before** they enter the public brain — see the Upward Learning rule in [[Architecture]].)
 
-### Targeted peer-watch — the deliberate sibling of trending
-
-Trending is *breadth* — 100+ repos per day filtered cheaply. But some specific repos warrant **targeted attention** every single day: direct peer brains, upstream Claude Code projects, and the leading-indicator aggregators. The `repo-watch` skill is the deliberate sibling of `github-trending-curation`:
-
-- **Curated watchlist** — `skills/repo-watch/watchlist.yaml`, capped at 7 entries (Trend Researcher's rule — beyond that you read competitor commits before your own users' issues). Initial entries: `affaan-m/ECC`, `anthropics/skills`, `anthropics/claude-plugins-official`, `wshobson/agents`, `hesreallyhim/awesome-claude-code`, `disler/claude-code-hooks-mastery`.
-- **Daily classification** — each repo's diff vs the last-seen SHA is labeled `HIGH` (signal-path touched or change threshold crossed), `LOW`, `EMPTY`, or `BASELINE` (first observation).
-- **File-based handoff** — when `HIGH` fires, a marker is written to `knowledge/repo-watch/triggers/<owner-repo>-<sha>.trigger`. `/repo-deep-learn` consumes triggers **out-of-band** on the operator's cadence. Detection state ≠ action state — the cron stays a 5-second monitor, the analysis stays a deliberate multi-minute LLM operation, and neither blocks the other.
-- **Anti-pattern callout** — drop a repo to weekly cadence (or remove) when three consecutive digests yield zero "steal/decide" items. If >20% of the roadmap traces to "X shipped this", the brain has lost its own vision — stop watching.
-
-In short: trending is the open-source frontier; `repo-watch` is the small set of peers whose every move matters.
-
 ---
 
 ## 6. Publication — Learning Becomes a Product
