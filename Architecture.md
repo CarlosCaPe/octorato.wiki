@@ -133,7 +133,7 @@ Four architectural layers, each with a fixed location on disk and a defined isol
 | **Brain** | `~/.claude/` | Shared across all arms — the generic CLASS. |
 | **Agents** | `~/.claude/agents/` (+ `REGISTRY.md`) | Generic personas, no client data. |
 | **Skills** | `~/.claude/skills/` | Generic techniques, no client data. |
-| **Arm** | `<CLIENT>/` (per-client repo, e.g. `~/Documents/github/<CLIENT>/`) | Per-client repo, fully sealed. |
+| **Arm** | `<WORLD>/` (one sealed repo per world, e.g. `~/Documents/github/<WORLD>/`) | Per-world repo, fully sealed: a client, a project, a topic, a course. |
 | **Arm instructions** | `<CLIENT>/.claude/CLAUDE.md` | Single source of truth for that arm. |
 
 Two properties to internalize:
@@ -300,6 +300,18 @@ Two symbols sit behind the name **Octorato** (*octopus* + *tesseract*). Both are
 - **The Tesseract → 4D.** The **4D Paradigm** — Describe → Delegate → Diligent → Disclose — is named *4D* on purpose. A tesseract is the 4-dimensional analog of a cube. The four phases are not sequential steps but **dimensions**, active simultaneously in every action: D1 (what) × D2 (who) × D3 (whether it works) × D4 (what it changes). To act inside the brain is to act in 4-space, and from there shape outcomes in 3-space — the codebase, the deliverable, the invoice. The 4D is not a workflow checklist; it is the control plane.
 
 The intellectual lineage is math and biology, deliberately: **∞** from John Wallis (1655), **tesseract** from Charles Howard Hinton (1888), octopus distributed intelligence from van Giesen et al. (*Cell*, 2020) and Sumbre et al. (*Science*, 2001). Full naming rationale lives in the symbolism skill; the paradigm itself is detailed in [[The-4D-Paradigm]].
+
+---
+
+## 10. Wired or Corrupt: the self-enforcing constitution
+
+Rules used to be prose the model could skip under load. RULE #1 ends that: every rule in `CLAUDE.md` must be wired to a live mechanism, registered in `registry/rules.yaml`. A rule with no registered, live mechanism is not a rule. It is rot, and a brain carrying it is CORRUPT.
+
+`brain_doctor` is RULE #1's own mechanism. It reconciles the registry in **both directions**: every constitution rule has a mechanism, and every live hook has a rule (no orphans). One miss and the doctor exits non-zero, and `.githooks/pre-push` blocks the push. A documented-but-absent hook can no longer ship, which is how the original "phantom script" bug died.
+
+"Wired" means covered, not mechanically forced. Model-behavior rules (tone, no-hallucination, identity) are backed by a registered detector or a presence-assert, and the Coverage Ledger prints the enforcement strength per rule, so coverage is never confused with force. Full design: [`wired-or-corrupt.md`](../architecture/wired-or-corrupt.md).
+
+The same principle now covers the whole capability set. A generated manifest, [`docs/CAPABILITIES.md`](../CAPABILITIES.md), is the single source of the offering: every skill, agent, script, rule, and hook the brain holds, produced by `scripts/capability_manifest.py` and regenerated on every push. The pre-push gate that blocks an unwired rule also blocks a push whose manifest is stale, making regression-by-replacement impossible at the push boundary. Architecture: [`docs/architecture/v5-capability-manifest.md`](../architecture/v5-capability-manifest.md).
 
 ---
 

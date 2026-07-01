@@ -23,13 +23,16 @@ Sync script (in `~/.local/bin/`) that pulls the latest brain from the `octorato`
 Sync script that commits and pushes all `~/.claude/` changes to GitHub, regenerates the [[#Connectome (neural_map.json)]], and syncs every arm. It runs [[#check-generic]] first as a safety gate. The "broadcast" half of multi-machine sync. Usage: `ai-push "feat(brain): add new skill"`.
 
 ### Arm
-An **isolated client project** — one sealed repo per client, living outside the brain (e.g. `~/Documents/github/<CLIENT>/`). Each arm carries its own `.claude/CLAUDE.md` as its single source of truth and its own sealed **[[#Arm memory]]** repo for client-specific knowledge. Arms are the *PROPERTIES* in the [[#CLASS / OBJECT / ARM]] model and the *WHERE* (FOR WHOM) in the [[#Activation stack]]. Named for the octopus's eight semi-autonomous arms, two-thirds of whose neurons live in the limb, not the central brain — most operational knowledge is arm-local.
+An **isolated, sealed world**, one sealed repo living outside the brain (e.g. `~/projects/<world>/`). A world is any context you keep separate: a client, a side project, a research topic, a course. Each arm carries its own `.claude/CLAUDE.md` as its single source of truth and its own sealed **[[#Arm memory]]** repo for that world's knowledge. Arms are the *PROPERTIES* in the [[#CLASS / OBJECT / ARM]] model and the *WHERE* (FOR WHOM) in the [[#Activation stack]]. Named for the octopus's eight semi-autonomous arms, two-thirds of whose neurons live in the limb, not the central brain, so most operational knowledge is arm-local.
 
 ### Arm isolation
 The framework's hardest invariant: **an arm never knows another arm exists.** No client data, names, or credentials ever flow arm→arm. The brain sees each arm's cost data but the arms never see each other. This is a *deliberate departure from the biology* — real octopus arms have some peripheral cross-talk; Octorato enforces total sideways isolation for client-data security. Marketed as "air-gapped arms" (software-level isolation between workspaces).
 
 ### Arm memory
 Per-arm, client-specific knowledge — facts, conventions, and context that belong to one arm only. Stored in that arm's own **private** repo (loaded via symlink into the arm; never synced to the central brain or to another arm). A lesson that would help other arms is distilled up to the central brain as a generic skill — see [[#Upward learning]]. See [[#Two-tier memory]] and `docs/architecture/memory-model.md`.
+
+### Arm lineage graph
+Each arm carries its **own sealed** `​.claude/connectome/lineage.yaml` (seeded from `templates/arm/connectome/`) declaring the arm's internal sync surfaces. `impact-radius.py` auto-detects it when run from inside the arm and traverses the arm's graph instead of the brain's (`layer=arm` receipts) — [[#Arm isolation]] applied to the graph: one graph per seek, never merged across arms.
 
 ### Arm onboarding
 The procedure for creating a new client arm: scaffold `.claude/CLAUDE.md` (source of truth), `.github/copilot-instructions.md` + `.cursorrules` (auto-synced via [[#sync-ai-docs]]), `README.md`, and a `.gitignore` that **must** include `.env`, `.env.*`, and `.dev.vars`. Full step-by-step lives in `skills/arm-onboarding/SKILL.md`.
@@ -61,7 +64,7 @@ A per-arm spending ceiling defined in `budgets.yaml`. `budget-check.py` computes
 The object-oriented inheritance model of the framework:
 - **CLASS** = the [[#Brain]] (`~/.claude/`, open-source, the DNA — paradigms, agents, skills, scripts).
 - **OBJECT** = your [[#Company brain]] (`~/.claude/company/`, gitignored — your identity, your arm definitions).
-- **ARM** = the client projects themselves (isolated repos, each with its own `CLAUDE.md`).
+- **ARM** = the sealed worlds themselves (isolated repos, each with its own `CLAUDE.md`): a client, a project, a topic, a course.
 
 The CLASS *instantiates* into your OBJECT, which *manages* the ARMS. Generic knowledge inherits downward; nothing private leaks upward into the public CLASS.
 
@@ -154,6 +157,18 @@ The framework itself: an **open-source AI-agent operating system with built-in [
 
 ### QueryMaster
 The brain's **multi-engine database CLI** — `qm -e <engine> -c <conn> "<query>" [--execute]`. Dry-run by default (live execution needs `--execute`). Supported engines: PostgreSQL, Snowflake, SQL Server, ADX (KQL), SQLite, Databricks. Connections are registered in `~/.config/querymaster/connections.json` with **no passwords**. Per-engine best practices live in the `querymaster-*` skill cluster — load the master skill plus the engine-specific one before generating a query.
+
+---
+
+## R
+
+### RULE #1 (Wired or Corrupt)
+
+The constitution's first rule: every rule must be wired to a live mechanism, or the brain is CORRUPT. A rule with no registered, live mechanism in the [[#Rule registry]] is not a rule, it is rot. `brain_doctor` enforces it, reconciling both directions (every rule has a mechanism, every live hook has a rule); a miss exits non-zero and `.githooks/pre-push` blocks the push. "Wired" means covered (a gate, reflex, detector, or presence-assert), not 100% mechanically forced. See [`wired-or-corrupt.md`](../architecture/wired-or-corrupt.md).
+
+### Rule registry
+
+The single source of truth for [[#RULE #1 (Wired or Corrupt)]]: `registry/rules.yaml` maps every constitution rule to its backing mechanism(s), validated by `registry/rules.schema.json`. `brain_doctor` loads it to assert coverage in both directions and prints a Coverage Ledger.
 
 ---
 
