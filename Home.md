@@ -10,9 +10,10 @@
 - It keeps each client or project in its own sealed folder, so work never leaks from one to another.
 - It records every run (on Claude Code; on Cursor, the main session only) and can cap how many steps and minutes a run may take (the v8 kernel; caps are opt-in).
 - It is not a chatbot and there are no people in it. An "agent" here is a text file describing a role, the way a job description does.
+- It counts its own refusals (`octo friction`) and shows its state on one page (`octo dash`) and in a status line (new in v10).
 - It is free (MIT) and runs on Claude Code and Cursor today.
 
-**Live:** <!--canon:skills.count-->230+<!--/canon--> skills · <!--canon:agents.count-->160+<!--/canon--> agent personas across
+**Live:** <!--canon:skills.count-->240+<!--/canon--> skills · <!--canon:agents.count-->160+<!--/canon--> agent personas across
 13 divisions · hook-enforced gates · multi-machine sync · an index (the
 connectome) that learns which guide fits which task · a cost pipeline that tags
 every run with the client who incurred it · a generated capability manifest
@@ -48,7 +49,7 @@ Each page is an organ. This brain routes you to whichever one you need.
 
 1. **[[Architecture]]**: the anatomy atlas. CLASS / OBJECT / ARM, the activation stack, the v8 kernel, and why an octopus.
 2. **[[The-4D-Paradigm]]**: the nervous signal. Every action follows Describe → Delegate → Diligent → Disclose.
-3. **[[Skills]]**: the synapse catalog, <!--canon:skills.count-->230+<!--/canon--> learned techniques (the *HOW*).
+3. **[[Skills]]**: the synapse catalog, <!--canon:skills.count-->240+<!--/canon--> learned techniques (the *HOW*).
 4. **[[Agents]]**: the neuron roster, <!--canon:agents.count-->160+<!--/canon--> specialist personas (the *WHO*).
 5. **[[Self-Growth]]**: neurogenesis and pruning, the daily auto-curation loop.
 6. **[[Security]]**: the immune system, why the brain stays generic, and how that's enforced.
@@ -59,12 +60,15 @@ Each page is an organ. This brain routes you to whichever one you need.
 # 1. Clone the brain into ~/.claude
 git clone https://github.com/CarlosCaPe/octorato ~/.claude
 
-# 2. Enable the push-time secret guard
-cd ~/.claude && git config core.hooksPath .githooks
-
-# 3. Create your private company brain (gitignored, never public)
-#    and your first client "arm". See Architecture.
+# 2. One command wires the checks, turns on the push guard and writes a first spec
+python3 ~/.claude/scripts/quickstart.py
 ```
+
+Step by step, with what each part does: [[Getting-Started]]. Your private company brain and your first client "arm" come later, under "Going further" on that page.
+
+## What's new in v10 (October 2026)
+
+Install is the clone plus one command. Checks count their own refusals (`octo friction`), a replay of real past cases guards every change to a check, and `octo dash` puts specs, reviews and live runs on one page. Details: [Roadmap](https://github.com/CarlosCaPe/octorato/blob/master/ROADMAP.md) and [v10 friction](https://github.com/CarlosCaPe/octorato/blob/master/docs/architecture/v10-friction.md).
 
 ---
 
